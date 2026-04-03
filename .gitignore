@@ -7,8 +7,7 @@ video/src/data.ts
 __pycache__/
 *.pyc
 .DS_Store
-# Generated reports (too large for git — contain embedded video)
-examples/demo_report.html
+# Generated reports (contain embedded video)
 genomic_report.html
-*.html
-!video/**/*.html
+# Keep demo report for the repo
+!examples/demo_report.html
