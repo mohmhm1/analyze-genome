@@ -814,12 +814,17 @@ def render_layman_summary(classified, health_variants, pharma_variants, trait_va
     <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:24px">
       <div style="font-weight:700;margin-bottom:8px">Important Disclaimer</div>
       <div style="font-size:0.85rem;color:var(--muted);line-height:1.5">
-        This summary is generated from your 23andMe raw data cross-referenced against 7 scientific databases.
+        This report is generated from your genetic raw data cross-referenced against 7 scientific databases.
         It is for <strong>educational purposes only</strong> and is <strong>not medical advice</strong>.
         Genetic variants indicate statistical associations from research studies — they do not determine outcomes.
         Many factors including lifestyle, environment, and other genes influence health.
         Always consult a qualified healthcare professional before making health decisions based on genetic information.
-        23andMe consumer genotyping has limitations compared to clinical-grade sequencing.
+        Consumer genotyping has limitations compared to clinical-grade sequencing.
+        <br><br>
+        <strong>Privacy:</strong> Your raw genetic data was processed entirely on your local machine.
+        Individual rsIDs were queried against public genomics databases for annotation.
+        No genotype data was sent to AI services — the analysis pipeline runs as an isolated subprocess
+        with no genetic data entering the language model context.
       </div>
     </div>''')
 

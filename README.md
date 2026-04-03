@@ -78,33 +78,25 @@ Plus an **embedded summary video** (1080x1920 portrait) with:
 
 ## Pipeline
 
+All steps run as a single subprocess — Claude never sees intermediate data.
+
 ```
-Raw Data File
-     │
-     ▼
-┌─────────────┐
-│  1. Parse    │  Auto-detect format, normalize genotypes
-└──────┬──────┘
-       ▼
-┌─────────────┐
-│ 2. Prioritize│  207 tier-1 clinical variants + top 500 non-reference
-└──────┬──────┘
-       ▼
-┌─────────────┐
-│ 3. Annotate  │  Query 7 public databases in parallel
-└──────┬──────┘
-       ▼
-┌─────────────┐
-│ 4. Interpret │  Curated knowledge base + auto-interpretation
-└──────┬──────┘
-       ▼
-┌─────────────┐
-│ 5. Video     │  Remotion render + ambient music generation
-└──────┬──────┘
-       ▼
-┌─────────────┐
-│ 6. Report    │  Self-contained HTML with embedded video
-└─────────────┘
+                    ┌─────────────────────────────────┐
+  Claude only sees: │  file path in → report path out │
+                    └───────────────┬─────────────────┘
+                                    │
+         ┌──────────────────────────┼──────────────────────────┐
+         │           run_pipeline.py (single process)          │
+         │                                                      │
+         │  Raw Data ──▶ 1. Parse (auto-detect format)         │
+         │         ──▶ 2. Prioritize (207 tier-1 + 500 tier-2) │
+         │         ──▶ 3. Annotate (7 public databases)        │
+         │         ──▶ 4. Interpret (curated knowledge base)   │
+         │         ──▶ 5. Video (Remotion + ambient music)     │
+         │         ──▶ 6. Report (interactive HTML)            │
+         │                                                      │
+         │  Temp files auto-deleted after report generation     │
+         └──────────────────────────────────────────────────────┘
 ```
 
 ## Databases Queried
@@ -152,7 +144,8 @@ analyze-genome/
 ├── SKILL.md              # Skill definition (Claude Code entry point)
 ├── README.md             # This file
 ├── scripts/
-│   ├── parse_23andme.py      # File parser (23andMe + AncestryDNA)
+│   ├── run_pipeline.py        # Single-command pipeline runner (privacy boundary)
+│   ├── parse_23andme.py       # File parser (23andMe + AncestryDNA)
 │   ├── prioritize_variants.py # Tiered variant prioritization
 │   ├── annotate_variants.py   # 7-database parallel annotation
 │   ├── interpret_variants.py  # Curated + auto interpretation
@@ -177,12 +170,30 @@ analyze-genome/
     └── demo_report.html       # Pre-generated demo report
 ```
 
-## Privacy & Disclaimer
+## Privacy & Data Flow
 
-- **All processing is local** — genetic data never leaves your machine
-- **No accounts or API keys** — all databases are freely accessible
+This skill is designed with a **privacy-first architecture**:
+
+- **Raw genetic data never enters the LLM context** — Claude only receives the input file path and the output report path. The entire analysis pipeline runs as a single Python subprocess.
+- **No intermediate data is exposed to Claude** — parsed variants, annotations, and interpretations exist only in temporary files that are automatically deleted after the report is generated.
+- **Database queries go directly to public APIs** — your machine queries Ensembl, ClinVar, GWAS Catalog, dbSNP, PharmGKB, SNPedia, and gnomAD directly. No genetic data is routed through Anthropic's servers.
+- **Results are cached locally** — database responses are stored in `~/.cache/genomics-skill/` on your machine only.
+- **No accounts or API keys required** — all databases are freely accessible.
+
+### What data goes where
+
+| Data | Where it goes |
+|------|--------------|
+| Raw genetic file | Read locally by Python only — never sent to any API |
+| Individual rsIDs | Sent to 7 public genomics databases for annotation |
+| Genotypes | Processed locally — never sent externally |
+| Final report path | Visible to Claude (just the file path, not contents) |
+
+## Disclaimer
+
 - **Educational use only** — this is not medical advice
 - **Consult a professional** — significant findings should be discussed with a healthcare provider
+- Genetic risk associations are probabilistic, not deterministic
 
 ## License
 
