@@ -4,6 +4,37 @@ A Claude Code skill that transforms raw genetic test data into a comprehensive, 
 
 Drop in a 23andMe or AncestryDNA raw data file and get back a full genomic analysis — health risks, pharmacogenomics, traits, ancestry markers, and actionable lifestyle recommendations — all processed locally with no data leaving your machine.
 
+## Installation
+
+### Option 1: askill (recommended)
+
+```bash
+# Install askill if you don't have it
+curl -fsSL https://askill.sh | sh
+
+# Install the skill
+askill add mohmhm1/analyze-genome
+```
+
+### Option 2: Manual install from GitHub
+
+```bash
+# Clone into your Claude Code skills directory
+git clone https://github.com/mohmhm1/analyze-genome.git ~/.claude/skills/analyze-genome
+
+# Install video rendering dependencies
+cd ~/.claude/skills/analyze-genome/video && bun install
+```
+
+### Option 3: Direct copy
+
+```bash
+# If you already have the repo, just copy or symlink it
+ln -s /path/to/analyze-genome ~/.claude/skills/analyze-genome
+```
+
+After installation, the `/analyze-genome` slash command will be available in Claude Code.
+
 ## Quick Start
 
 ```bash

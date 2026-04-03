@@ -1,6 +1,7 @@
 ---
 name: analyze-genome
-description: "Comprehensive genomic analysis — parse 23andMe or AncestryDNA files, annotate variants against 7 databases (Ensembl, ClinVar, GWAS Catalog, dbSNP, PharmGKB, SNPedia, gnomAD), interpret findings, generate a summary video with music, and produce an interactive HTML report"
+version: 1.0.0
+description: "Genomic analysis from 23andMe/AncestryDNA raw data — 7-database annotation, interactive HTML report with embedded video"
 allowed-tools: Bash(python3 *) Bash(cd *) Bash(bunx *) Bash(bun *) Bash(cp *) Bash(mkdir *) Bash(open *) Bash(ls *) Read Write Glob
 ---
 
