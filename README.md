@@ -2,7 +2,7 @@
 
 A Claude Code skill that transforms raw genetic test data into a comprehensive, interactive HTML report with an embedded summary video.
 
-Drop in a 23andMe or AncestryDNA raw data file and get back a full genomic analysis — health risks, pharmacogenomics, traits, ancestry markers, and actionable lifestyle recommendations — all processed locally with no data leaving your machine.
+Drop in a 23andMe or AncestryDNA raw data file and get back a full genomic analysis — health risks, pharmacogenomics, traits, ancestry markers, and actionable lifestyle recommendations. Your genotypes never leave your machine — only SNP identifiers are sent to public databases for annotation.
 
 ## Installation
 
@@ -172,22 +172,35 @@ analyze-genome/
 
 ## Privacy & Data Flow
 
-This skill is designed with a **privacy-first architecture**:
+This skill is designed so that **your genotypes never leave your machine and are never seen by Claude**.
 
-- **Raw genetic data never enters the LLM context** — Claude only receives the input file path and the output report path. The entire analysis pipeline runs as a single Python subprocess.
-- **No intermediate data is exposed to Claude** — parsed variants, annotations, and interpretations exist only in temporary files that are automatically deleted after the report is generated.
-- **Database queries go directly to public APIs** — your machine queries Ensembl, ClinVar, GWAS Catalog, dbSNP, PharmGKB, SNPedia, and gnomAD directly. No genetic data is routed through Anthropic's servers.
-- **Results are cached locally** — database responses are stored in `~/.cache/genomics-skill/` on your machine only.
-- **No accounts or API keys required** — all databases are freely accessible.
+### What Claude sees
 
-### What data goes where
+Claude receives **only two things**: the input file path (a string like `/tmp/mydata.txt`) and the output report path. It never sees your raw genetic data, individual genotypes, interpreted results, or video content. The entire pipeline — parsing, annotation, interpretation, video generation, and report building — runs as a single Python subprocess.
+
+### What leaves your machine
+
+**SNP identifiers (rsIDs)** like `rs6025` or `rs7903146` are sent to 7 public genomics databases (Ensembl, ClinVar, GWAS Catalog, dbSNP, PharmGKB, SNPedia, gnomAD) for annotation. These are standard variant IDs that identify a position in the genome — they do not reveal your personal genotype at that position. These queries go directly from your machine to the public APIs; nothing is routed through Anthropic's servers.
+
+### What stays local
+
+- Your **raw genetic file** — read only by local Python scripts
+- Your **genotypes** (e.g., A/G, T/T) — matched against a local knowledge base, never sent anywhere
+- **Interpreted results** — generated locally, written to temp files, auto-deleted after the report is built
+- **Video slide data** — generated locally from interpreted results, rendered locally by Remotion
+- **Database response cache** — stored in `~/.cache/genomics-skill/` on your machine only
+
+### Summary table
 
 | Data | Where it goes |
 |------|--------------|
-| Raw genetic file | Read locally by Python only — never sent to any API |
-| Individual rsIDs | Sent to 7 public genomics databases for annotation |
-| Genotypes | Processed locally — never sent externally |
-| Final report path | Visible to Claude (just the file path, not contents) |
+| Raw genetic file | Read locally by Python only — never sent to any API or LLM |
+| SNP identifiers (rsIDs) | Sent to 7 public genomics databases for annotation |
+| Your genotypes | Processed and interpreted locally — never sent externally |
+| Interpreted results & video | Generated locally — never seen by Claude |
+| Final report file path | Visible to Claude (just the path string, not the contents) |
+
+No accounts or API keys required — all databases are freely accessible.
 
 ## Disclaimer
 

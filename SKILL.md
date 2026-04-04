@@ -26,7 +26,7 @@ The file path is available as `$ARGUMENTS`.
 
 ## Privacy-First Architecture
 
-This skill is designed so that **no raw genetic data enters the LLM context**. The entire pipeline runs as a single subprocess — Claude only sees the final report file path, never individual genotypes or variant data.
+This skill is designed so that **your genotypes never leave your machine and are never seen by Claude**. The entire pipeline runs as a single subprocess — Claude only sees the input file path and the output report path. SNP identifiers (rsIDs) are sent to public genomics databases for annotation, but your actual genotypes are interpreted locally and never transmitted.
 
 ## Execution
 
