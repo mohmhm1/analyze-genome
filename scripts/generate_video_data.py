@@ -18,11 +18,13 @@ import sys
 
 LAYMAN_SUMMARIES = {
     # Health
-    # GRCh37 ref=T (normal), C=FVL mutation
+    # F5 gene is on minus strand. Coding G>A = plus strand C>T.
+    # 23andMe reports plus strand: C=normal, T=FVL mutation.
+    # GRCh37 ref=T (carries FVL allele), so ref ≠ wild-type here.
     'rs6025': {
         'title': 'Blood Clotting Risk',
         'genotypes': {
-            'C/C': {
+            'T/T': {
                 'body': 'Your DNA shows a significantly higher chance of blood clots forming in your veins. This is one of the most important findings in your report.',
                 'action': 'Talk to your doctor about this, especially before surgeries, long flights, or starting any hormonal medications. Stay hydrated, move often during long trips, and watch for leg swelling or sudden shortness of breath.',
             },

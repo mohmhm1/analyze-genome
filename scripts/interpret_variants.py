@@ -46,7 +46,10 @@ VARIANT_KNOWLEDGE = {
                      'interpretation': 'Common genotype — no APOE ε2 allele detected at this position.'},
         },
     },
-    # Factor V Leiden — clotting (GRCh37 ref=T, risk allele=C)
+    # Factor V Leiden — clotting
+    # F5 gene is on MINUS strand. FVL = coding G>A = plus strand C>T
+    # On 23andMe (plus strand): C=normal, T=FVL
+    # Note: GRCh37 ref=T (ref genome carries risk allele at this position)
     'rs6025': {
         'gene': 'F5',
         'category': 'health',
@@ -54,9 +57,9 @@ VARIANT_KNOWLEDGE = {
         'genotypes': {
             'C/T': {'meaning': 'Heterozygous Factor V Leiden carrier', 'significance': 'high',
                      'interpretation': 'Carrier of one copy of the Factor V Leiden mutation. Research associates this with a 3-8x increased risk of venous thromboembolism (blood clots). This is particularly relevant before surgeries, during pregnancy, or when considering hormonal contraceptives. Discussing this finding with a healthcare provider is recommended.'},
-            'C/C': {'meaning': 'Homozygous Factor V Leiden', 'significance': 'critical',
+            'T/T': {'meaning': 'Homozygous Factor V Leiden', 'significance': 'critical',
                      'interpretation': 'Homozygous for the Factor V Leiden mutation. Research associates this with a significantly increased risk (up to 80x) of venous thromboembolism. This is a clinically significant finding that should be discussed with a healthcare provider, especially regarding anticoagulant therapy, surgery planning, and contraceptive choices.'},
-            'T/T': {'meaning': 'No Factor V Leiden mutation', 'significance': 'low',
+            'C/C': {'meaning': 'No Factor V Leiden mutation', 'significance': 'low',
                      'interpretation': 'No Factor V Leiden mutation detected. Normal clotting factor V function expected.'},
         },
     },
@@ -443,7 +446,10 @@ VARIANT_KNOWLEDGE = {
                      'interpretation': 'Associated with lower baseline IL-6 production. This may mean a less pronounced inflammatory response.'},
         },
     },
-    # PTPN22 — Autoimmune (GRCh37 ref=A=normal, G=R620W risk allele)
+    # PTPN22 — Autoimmune
+    # PTPN22 on MINUS strand. R620W = coding C>T = plus strand G>A
+    # On 23andMe (plus strand): G=normal(R620), A=risk(W620)
+    # Note: GRCh37 ref=A (ref genome carries risk allele at this position)
     'rs2476601': {
         'gene': 'PTPN22',
         'category': 'health',
@@ -451,9 +457,9 @@ VARIANT_KNOWLEDGE = {
         'genotypes': {
             'A/G': {'meaning': 'One autoimmune risk allele', 'significance': 'moderate',
                      'interpretation': 'Carries one copy of the PTPN22 R620W variant. Research associates this with modestly increased risk of several autoimmune conditions including type 1 diabetes, rheumatoid arthritis, and autoimmune thyroid disease. Being aware of autoimmune symptoms may be helpful for early detection.'},
-            'G/G': {'meaning': 'Two autoimmune risk alleles', 'significance': 'high',
+            'A/A': {'meaning': 'Two autoimmune risk alleles', 'significance': 'high',
                      'interpretation': 'Homozygous for PTPN22 R620W. Research associates this with a more substantially elevated risk of autoimmune diseases. Regular health screenings and awareness of autoimmune symptoms are recommended.'},
-            'A/A': {'meaning': 'No autoimmune risk at this position', 'significance': 'low',
+            'G/G': {'meaning': 'No autoimmune risk at this position', 'significance': 'low',
                      'interpretation': 'No PTPN22 risk variant detected. This position does not contribute to autoimmune disease risk.'},
         },
     },
