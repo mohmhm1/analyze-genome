@@ -18,10 +18,11 @@ import sys
 
 LAYMAN_SUMMARIES = {
     # Health
+    # GRCh37 ref=T (normal), C=FVL mutation
     'rs6025': {
         'title': 'Blood Clotting Risk',
         'genotypes': {
-            'T/T': {
+            'C/C': {
                 'body': 'Your DNA shows a significantly higher chance of blood clots forming in your veins. This is one of the most important findings in your report.',
                 'action': 'Talk to your doctor about this, especially before surgeries, long flights, or starting any hormonal medications. Stay hydrated, move often during long trips, and watch for leg swelling or sudden shortness of breath.',
             },
@@ -188,9 +189,24 @@ LAYMAN_SUMMARIES = {
             },
         },
     },
+    # GRCh37 ref=G (intolerant), A=persistent. Some chips report complement: C/T
     'rs4988235': {
         'title': 'Dairy & Lactose',
         'genotypes': {
+            # Plus strand (GRCh37)
+            'G/G': {
+                'body': "Your body likely stops making the enzyme needed to digest milk sugar (lactose) in adulthood. Dairy may cause bloating, gas, or stomach discomfort.",
+                'action': "Try lactose-free milk, aged cheeses (naturally low in lactose), or take a lactase enzyme supplement before dairy. Yogurt is often better tolerated than milk.",
+            },
+            'A/G': {
+                'body': "You can likely digest dairy without problems throughout adulthood.",
+                'action': "Enjoy dairy normally! You inherited the lactase persistence trait.",
+            },
+            'A/A': {
+                'body': "You have full lactose tolerance — your body continues producing lactase into adulthood.",
+                'action': "Dairy is fine for you. This trait evolved in populations with a long history of dairy farming.",
+            },
+            # Complement strand
             'C/C': {
                 'body': "Your body likely stops making the enzyme needed to digest milk sugar (lactose) in adulthood. Dairy may cause bloating, gas, or stomach discomfort.",
                 'action': "Try lactose-free milk, aged cheeses (naturally low in lactose), or take a lactase enzyme supplement before dairy. Yogurt is often better tolerated than milk.",

@@ -46,7 +46,7 @@ VARIANT_KNOWLEDGE = {
                      'interpretation': 'Common genotype — no APOE ε2 allele detected at this position.'},
         },
     },
-    # Factor V Leiden — clotting
+    # Factor V Leiden — clotting (GRCh37 ref=T, risk allele=C)
     'rs6025': {
         'gene': 'F5',
         'category': 'health',
@@ -54,13 +54,13 @@ VARIANT_KNOWLEDGE = {
         'genotypes': {
             'C/T': {'meaning': 'Heterozygous Factor V Leiden carrier', 'significance': 'high',
                      'interpretation': 'Carrier of one copy of the Factor V Leiden mutation. Research associates this with a 3-8x increased risk of venous thromboembolism (blood clots). This is particularly relevant before surgeries, during pregnancy, or when considering hormonal contraceptives. Discussing this finding with a healthcare provider is recommended.'},
-            'T/T': {'meaning': 'Homozygous Factor V Leiden', 'significance': 'critical',
+            'C/C': {'meaning': 'Homozygous Factor V Leiden', 'significance': 'critical',
                      'interpretation': 'Homozygous for the Factor V Leiden mutation. Research associates this with a significantly increased risk (up to 80x) of venous thromboembolism. This is a clinically significant finding that should be discussed with a healthcare provider, especially regarding anticoagulant therapy, surgery planning, and contraceptive choices.'},
-            'C/C': {'meaning': 'No Factor V Leiden mutation', 'significance': 'low',
+            'T/T': {'meaning': 'No Factor V Leiden mutation', 'significance': 'low',
                      'interpretation': 'No Factor V Leiden mutation detected. Normal clotting factor V function expected.'},
         },
     },
-    # Sickle cell
+    # Sickle cell (GRCh37 ref=T, risk allele=A)
     'rs334': {
         'gene': 'HBB',
         'category': 'carrier',
@@ -68,9 +68,9 @@ VARIANT_KNOWLEDGE = {
         'genotypes': {
             'A/T': {'meaning': 'Sickle cell trait carrier', 'significance': 'high',
                      'interpretation': 'Carrier of one copy of the sickle cell variant (sickle cell trait). This generally does not cause sickle cell disease symptoms but is relevant for family planning — if both parents carry one copy, each child has a 25% chance of having sickle cell disease. This also confers some protection against malaria.'},
-            'T/T': {'meaning': 'Sickle cell disease genotype', 'significance': 'critical',
+            'A/A': {'meaning': 'Sickle cell disease genotype', 'significance': 'critical',
                      'interpretation': 'Homozygous for the sickle cell variant. This genotype is associated with sickle cell disease. This is a significant finding that should be confirmed with clinical testing and discussed with a healthcare provider.'},
-            'A/A': {'meaning': 'No sickle cell variant', 'significance': 'low',
+            'T/T': {'meaning': 'No sickle cell variant', 'significance': 'low',
                      'interpretation': 'No sickle cell variant detected at this position.'},
         },
     },
@@ -186,26 +186,35 @@ VARIANT_KNOWLEDGE = {
                      'interpretation': 'Homozygous Val (high COMT activity). Research associates this with lower prefrontal dopamine levels, potentially leading to better stress resilience and performance under pressure, though possibly reduced baseline working memory. Sometimes called the "warrior" genotype.'},
         },
     },
-    # ACTN3 — Muscle fiber type
+    # ACTN3 — Muscle fiber type (GRCh37 ref=T=577X stop codon, C=577R functional)
     'rs1815739': {
         'gene': 'ACTN3',
         'category': 'traits',
         'context': "ACTN3 gene — affects muscle fiber composition and athletic performance",
         'genotypes': {
-            'C/C': {'meaning': 'Sprint/power muscle fibers', 'significance': 'low',
+            'C/C': {'meaning': 'Sprint/power muscle fibers (R/R)', 'significance': 'low',
                      'interpretation': 'Produces functional alpha-actinin-3 protein in fast-twitch muscle fibers. Research associates this with advantages in sprint and power-based activities. This genotype is more common in elite sprinters and power athletes.'},
-            'C/T': {'meaning': 'Mixed muscle fiber type', 'significance': 'low',
+            'C/T': {'meaning': 'Mixed muscle fiber type (R/X)', 'significance': 'low',
                      'interpretation': 'One functional and one non-functional ACTN3 copy. This mixed genotype is associated with versatility across both power and endurance activities.'},
-            'T/T': {'meaning': 'Endurance muscle fibers', 'significance': 'low',
+            'T/T': {'meaning': 'Endurance muscle fibers (X/X)', 'significance': 'low',
                      'interpretation': 'No functional alpha-actinin-3 produced (common in ~18% of the global population). Research associates this with advantages in endurance activities. This genotype is more common in elite endurance athletes.'},
         },
     },
-    # LCT — Lactose tolerance
+    # LCT — Lactose tolerance (GRCh37 ref=G=ancestral/non-persistent, A=derived/persistent)
+    # 23andMe may report as G/A on plus strand OR as C/T on complement strand depending on chip
     'rs4988235': {
         'gene': 'LCT/MCM6',
         'category': 'traits',
         'context': "MCM6 gene regulatory region — controls lactase persistence (ability to digest milk in adulthood)",
         'genotypes': {
+            # Plus strand (GRCh37) genotypes
+            'A/G': {'meaning': 'Lactose tolerant (one persistence allele)', 'significance': 'low',
+                     'interpretation': 'Carries one lactase persistence allele. Likely able to digest lactose (milk sugar) into adulthood without difficulty. This trait evolved in populations with a history of dairy farming.'},
+            'A/A': {'meaning': 'Lactose tolerant (two persistence alleles)', 'significance': 'low',
+                     'interpretation': 'Homozygous for lactase persistence. Able to digest lactose into adulthood. This is common in populations with Northern European ancestry.'},
+            'G/G': {'meaning': 'Likely lactose intolerant', 'significance': 'moderate',
+                     'interpretation': 'No lactase persistence allele detected. Research suggests lactase production likely decreases in adulthood, which may lead to lactose intolerance symptoms (bloating, gas, discomfort) when consuming dairy products. Lactose-free alternatives or lactase supplements may help.'},
+            # Complement strand genotypes (some chips report C/T instead of G/A)
             'C/T': {'meaning': 'Lactose tolerant (one persistence allele)', 'significance': 'low',
                      'interpretation': 'Carries one lactase persistence allele. Likely able to digest lactose (milk sugar) into adulthood without difficulty. This trait evolved in populations with a history of dairy farming.'},
             'T/T': {'meaning': 'Lactose tolerant (two persistence alleles)', 'significance': 'low',
@@ -434,7 +443,7 @@ VARIANT_KNOWLEDGE = {
                      'interpretation': 'Associated with lower baseline IL-6 production. This may mean a less pronounced inflammatory response.'},
         },
     },
-    # PTPN22 — Autoimmune
+    # PTPN22 — Autoimmune (GRCh37 ref=A=normal, G=R620W risk allele)
     'rs2476601': {
         'gene': 'PTPN22',
         'category': 'health',
@@ -442,9 +451,9 @@ VARIANT_KNOWLEDGE = {
         'genotypes': {
             'A/G': {'meaning': 'One autoimmune risk allele', 'significance': 'moderate',
                      'interpretation': 'Carries one copy of the PTPN22 R620W variant. Research associates this with modestly increased risk of several autoimmune conditions including type 1 diabetes, rheumatoid arthritis, and autoimmune thyroid disease. Being aware of autoimmune symptoms may be helpful for early detection.'},
-            'A/A': {'meaning': 'Two autoimmune risk alleles', 'significance': 'high',
+            'G/G': {'meaning': 'Two autoimmune risk alleles', 'significance': 'high',
                      'interpretation': 'Homozygous for PTPN22 R620W. Research associates this with a more substantially elevated risk of autoimmune diseases. Regular health screenings and awareness of autoimmune symptoms are recommended.'},
-            'G/G': {'meaning': 'No autoimmune risk at this position', 'significance': 'low',
+            'A/A': {'meaning': 'No autoimmune risk at this position', 'significance': 'low',
                      'interpretation': 'No PTPN22 risk variant detected. This position does not contribute to autoimmune disease risk.'},
         },
     },
