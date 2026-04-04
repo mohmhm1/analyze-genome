@@ -700,6 +700,11 @@ def interpret_variant(variant):
         # Look up genotype-specific interpretation
         gt_info = known['genotypes'].get(genotype)
         if not gt_info:
+            # Try complement strand (A↔T, C↔G) for chips reporting opposite strand
+            comp = {'A': 'T', 'T': 'A', 'C': 'G', 'G': 'C'}
+            comp_gt = '/'.join(sorted(comp.get(a, a) for a in genotype.split('/')))
+            gt_info = known['genotypes'].get(comp_gt)
+        if not gt_info:
             # Try default_variant for any non-reference genotype
             gt_info = known['genotypes'].get('default_variant')
 
